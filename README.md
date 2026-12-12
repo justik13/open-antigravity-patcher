@@ -11,6 +11,7 @@
 | Antigravity IDE | `main.js` | обход `isGoogleInternal` |
 | Antigravity 2.0 | `language_server(.exe)` | `HasValidAuth = true` |
 | Antigravity CLI | `agy(.exe)` | обход проверки eligibility |
+| Antigravity VS Code Extension | `extension.js` + `agy` | патч `google.google-antigravity` и обход проверки eligibility |
 
 ## Быстрый старт (Windows)
 
@@ -21,9 +22,12 @@
    - `1` — Antigravity IDE
    - `2` — Antigravity 2.0 (`language_server`)
    - `3` — Antigravity CLI (`agy`)
+   - `4` — Antigravity VS Code Extension
 5. Дождись `PATCH COMPLETE` и перезапусти Antigravity.
 
 Патчер работает в консоли.
+
+**Linux:** готовый пакет исходников — в [Releases](../../releases), инструкция — `docs/LINUX-START.txt`.
 
 Проверить статус можно в шапке меню: `Patch: not patched / already patched`.
 
