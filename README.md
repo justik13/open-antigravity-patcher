@@ -60,11 +60,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1
 - Antigravity **2.15.0+**. Проверено на **2.40.0**.
 - Права администратора для записи в каталог установки (обычно не требуется, если Antigravity стоит в `%LOCALAPPDATA%`).
 
-## Лицензия и авторство
+## Лицензия и происхождение
+
+Это форк оригинального **Open AG Patcher** от **AvenCores**.
 
 Проект распространяется под **GPL-3.0** — см. [LICENSE](LICENSE).
-
-Основано на Open AG Patcher (AvenCores / [trustybird](https://github.com/trustybird/AvenCores-open-antigravity-patcher)); поддержка и доработки — [Tupopika228](https://github.com/Tupopika228). Этот форк ведёт [justik13](https://github.com/justik13).
 
 ## Дисклеймер
 
