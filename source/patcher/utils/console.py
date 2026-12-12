@@ -109,19 +109,11 @@ def print_banner():
     title_left = color("Open AG Patcher", COLOR_BOLD)
     title_right = color(f"v{VERSION}", COLOR_GREEN, COLOR_BOLD)
 
-    label_col = 12  # ширина колонки подписей (Telegram/YouTube) для ровной сетки
-    telegram = color("Telegram".ljust(label_col), COLOR_YELLOW) + link("https://t.me/avencoresyt", "t.me/avencoresyt", COLOR_DIM, COLOR_UNDERLINE)
-    youtube = color("YouTube".ljust(label_col), COLOR_YELLOW) + link("https://youtube.com/@avencores", "youtube.com/@avencores", COLOR_DIM, COLOR_UNDERLINE)
-
-
     print()
     print(f"  {_frame_border('╔', '═', '╗')}")
     print(f"  {_frame_row(title_left, title_right)}")
     print(f"  {_frame_row(color('Region bypass for Antigravity', COLOR_CYAN))}")
     print(f"  {_frame_row(color('Clean • No keys • No telemetry', COLOR_GREEN))}")
-    print(f"  {_frame_border('╟', '─', '╢')}")
-    print(f"  {_frame_row(telegram)}")
-    print(f"  {_frame_row(youtube)}")
     print(f"  {_frame_border('╚', '═', '╝')}")
 
     print()

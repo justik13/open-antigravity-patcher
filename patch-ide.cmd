@@ -38,7 +38,7 @@ exit /b 0
 
 :missing
 echo Download Open_AG_Patcher_Windows.exe from:
-echo https://github.com/Tupopika228/AvenCores-open-antigravity-patcher/releases
+echo https://github.com/justik13/AvenCores-open-antigravity-patcher/releases
 echo The EXE does not require Python. For source code, install Python with Tcl/Tk.
 pause
 exit /b 1

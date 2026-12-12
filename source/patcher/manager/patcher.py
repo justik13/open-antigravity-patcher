@@ -94,9 +94,15 @@ class MultiGate:
 # ldrb w3,[x0,#8] ; tbz w3,#0,skip  ->  mov w3,#1 ; strb w3,[x0,#8] (arm64)
 # (hasValidAuth=true)
 # (wildcarded/re.S displacements)
+#
+# The trailing "mov [rax+0x60], reg" comes from a load of a spilled stack
+# slot.  Up to Antigravity 2.39 the slot was addressed with a disp8
+# ([rsp+0x58]); 2.40.0 enlarged the frame and the compiler switched to a
+# disp32 ([rsp+0x90]), which broke the old fixed-width pattern.  Accept both
+# encodings: 1 byte (disp8) or 4 bytes (disp32) after the SIB byte.
 MANAGER_GATE_X64 = Gate(
-    rb"\x80\x78\x08\x00\x74.\x48\x8b.\x24.\x48\x89.\x60",
-    rb"\xc6\x40\x08\x01\x90\x90\x48\x8b.\x24.\x48\x89.\x60",
+    rb"\x80\x78\x08\x00\x74.\x48\x8b.\x24(?:.|....)\x48\x89.\x60",
+    rb"\xc6\x40\x08\x01\x90\x90\x48\x8b.\x24(?:.|....)\x48\x89.\x60",
     b"\xc6\x40\x08\x01\x90\x90",
     offset=0,
     desc="hasValidAuth=true (x64)",
