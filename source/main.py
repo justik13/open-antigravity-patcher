@@ -8,9 +8,6 @@ from patcher.ide.commands import run_ide_command
 
 
 if __name__ == "__main__":
-    if "--gui" in sys.argv:
-        from patcher.desktop import main
-        sys.exit(main([arg for arg in sys.argv[1:] if arg != "--gui"]))
     setup_console()
     try:
         direct_result = run_ide_command(sys.argv[1:])

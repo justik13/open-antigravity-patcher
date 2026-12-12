@@ -23,6 +23,8 @@
    - `3` — Antigravity CLI (`agy`)
 5. Дождись `PATCH COMPLETE` и перезапусти Antigravity.
 
+Патчер консольный: отдельной GUI-версии нет.
+
 Проверить статус можно в шапке меню: `Patch: not patched / already patched`.
 
 ## Восстановление
@@ -38,20 +40,13 @@
 pip install -r source/requirements-build.txt
 ```
 
-**Windows (GUI + portable ZIP):**
+**Windows (CLI):**
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1
 ```
 
-**CLI-сборка (одним файлом):**
-
-```bash
-pyinstaller --onefile --console --name Open_AG_Patcher_Windows_x64 ^
-  --paths source --hidden-import packaging --hidden-import packaging.version ^
-  --hidden-import packaging.specifiers --hidden-import packaging.requirements ^
-  source/main.py
-```
+Результат — `dist/Open_AG_Patcher_Windows_x64.exe` (Python и зависимости внутри).
 
 **Linux / macOS:** см. `source/build.txt`.
 

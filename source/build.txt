@@ -2,8 +2,8 @@ Windows:
 Run from the repository root:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1
 
-Builds a windowed EXE and portable ZIP in dist/. Python is bundled.
-The application requests administrator rights only when the user chooses it.
+Builds a console EXE (Open_AG_Patcher_Windows_x64.exe) in dist/.
+Python is bundled. The application requests administrator rights only when needed.
 
 Linux:
 pyinstaller --onefile --icon=icon.ico --name="Open_AG_Patcher_Linux" --hidden-import=packaging --hidden-import=packaging.version --hidden-import=packaging.specifiers --hidden-import=packaging.requirements main.py
