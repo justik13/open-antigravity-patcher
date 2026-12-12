@@ -38,7 +38,5 @@ Eligibility check failed. При подготовке этого пакета с
 Контрольная сумма архива: SHA256SUMS.txt на странице релиза.
 Код и сообщения об ошибках:
 https://github.com/justik13/open-antigravity-patcher
-История Linux-изменения:
-https://github.com/Tupopika228/AvenCores-open-antigravity-patcher/pull/1
 
 Лицензия GPL-3.0, полный текст в файле LICENSE.

@@ -23,7 +23,7 @@
    - `3` — Antigravity CLI (`agy`)
 5. Дождись `PATCH COMPLETE` и перезапусти Antigravity.
 
-Патчер консольный: отдельной GUI-версии нет.
+Патчер работает в консоли.
 
 Проверить статус можно в шапке меню: `Patch: not patched / already patched`.
 
