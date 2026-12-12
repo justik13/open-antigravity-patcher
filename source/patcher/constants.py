@@ -1,5 +1,5 @@
 VERSION = "1.4.02"
-GITHUB_REPO = "justik13/AvenCores-open-antigravity-patcher"
+GITHUB_REPO = "justik13/open-antigravity-patcher"
 MIN_AG_VERSION = "2.5.5"
 MIN_ANTIGRAVITY_VERSION = "2.15.0"
 DOWNLOAD_URL = "https://antigravity.google/download"
