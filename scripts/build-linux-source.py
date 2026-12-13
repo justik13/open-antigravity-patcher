@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tarfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "source"))
@@ -18,9 +19,28 @@ def main():
     output.mkdir(exist_ok=True)
     name = f"Open_AG_Patcher_Linux-{VERSION}-x64-source"
     archive = output / f"{name}.tar.gz"
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    timestamp = int(subprocess.check_output(["git", "show", "-s", "--format=%ct", "HEAD"], cwd=ROOT, text=True))
-    paths = subprocess.check_output(["git", "ls-files", "-z", "source"], cwd=ROOT).decode("utf-8").split("\0")
+    def git_text(*args):
+        try:
+            return subprocess.check_output(
+                ["git", *args], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            ).strip()
+        except Exception:
+            return ""
+
+    revision = git_text("rev-parse", "HEAD") or "unknown"
+    timestamp_text = git_text("show", "-s", "--format=%ct", "HEAD")
+    timestamp = int(timestamp_text) if timestamp_text.isdigit() else int(time.time())
+    try:
+        raw_paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "source"], cwd=ROOT, stderr=subprocess.DEVNULL
+        ).decode("utf-8")
+        paths = [path for path in raw_paths.split("\0") if path]
+    except Exception:
+        paths = [
+            str(path.relative_to(ROOT))
+            for path in sorted((ROOT / "source").rglob("*"))
+            if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
+        ]
     files = {path: (ROOT / path).read_bytes() for path in paths if path}
     files.update({
         "patch-cli.sh": (ROOT / "patch-cli.sh").read_bytes().replace(b"\r\n", b"\n"),
@@ -28,6 +48,9 @@ def main():
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
         "SOURCE-COMMIT.txt": (revision + "\n").encode("ascii"),
     })
+    third_party = ROOT / "THIRD-PARTY-LICENSES.txt"
+    if third_party.is_file():
+        files["THIRD-PARTY-LICENSES.txt"] = third_party.read_bytes()
     with archive.open("wb") as raw:
         with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=timestamp) as compressed:
             with tarfile.open(fileobj=compressed, mode="w") as package:

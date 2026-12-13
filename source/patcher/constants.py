@@ -1,4 +1,4 @@
-VERSION = "1.4.03"
+VERSION = "1.4.04"
 GITHUB_REPO = "justik13/open-antigravity-patcher"
 MIN_AG_VERSION = "2.5.5"
 MIN_ANTIGRAVITY_VERSION = "2.15.0"

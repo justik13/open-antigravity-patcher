@@ -1,6 +1,6 @@
 # Open AG Patcher
 
-Локальный патчер, снимающий региональную блокировку **Antigravity** (IDE, приложение 2.0 / `language_server`, CLI `agy`). Работает офлайн, без ключей и телеметрии. Все изменения обратимы: перед правкой создаётся резервная копия `*.agybak`.
+Локальный патчер, снимающий региональную блокировку **Antigravity** (IDE, приложение 2.0 / `language_server`, CLI `agy`, VS Code extension). Работает офлайн, без ключей и телеметрии. Все изменения обратимы: перед правкой создаётся резервная копия `*.agybak`.
 
 > **Актуально для Antigravity 2.40.0.** В `language_server.exe` изменилась сигнатура гейта авторизации (`disp8` → `disp32`), поэтому старые сборки патчера падали с `gate signature not found`. Здесь сигнатура обновлена.
 
@@ -64,7 +64,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1
 
 Это форк оригинального **Open AG Patcher** от **AvenCores**.
 
-Проект распространяется под **GPL-3.0** — см. [LICENSE](LICENSE).
+Проект распространяется под **GPL-3.0** — см. [LICENSE](LICENSE). Отдельные части основаны на [QNIX-Dev/eligibility-antigravity-patcher](https://github.com/QNIX-Dev/eligibility-antigravity-patcher) (MIT, Copyright (c) 2026 QNIX-Dev) — см. [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
 
 ## Дисклеймер
 

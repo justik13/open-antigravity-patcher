@@ -49,6 +49,9 @@ python -m unittest discover -s test-agy -v
     экрана): `cbnz x1; cbz x0; ldrb w2,[x0,#8]; tbnz w2,#0; bl`, фикс `22 00 80 52`.
   - `CLI_GATE_ARM64_W4` — CLI 1.2.7+, проверка внутри хелпера: `cbz x0; ldrb w4,...`
     + `ldp x4,x5,[x0,#0x48]`, фикс `24 00 80 52`.
+  - `CLI_GATE_ELIG_ERR_X64_1521` — linux x64 CLI 1.5.21, настоящий гейт
+    `AuthStatus.EligibilityError`: вход функции заменяется на `xor eax,eax;
+    xor ebx,ebx; ret`, фикс `31 c0 31 db c3`.
 
 ## 4. Тест упал с `signature not found` — что делать
 
@@ -68,8 +71,9 @@ python -m unittest discover -s test-agy -v
 5. Собери строгую сигнатуру (см. раздел 3), проверь: **ровно 1 вхождение** в каждом
    бинаре той же платформы (linux/mac/windows arm64), 0 в `patched`-форме, нет
    совпадений в чужих архитектурах.
-6. Добавь новый `Gate` + зарегистрируй в `MultiGate`, обнови раздел про CLI-гейт
-   в `README.md`, прогони `test-agy` по **всем 6 билдам** с `AGY_TEST_CACHE`.
+6. Добавь новый `Gate` + зарегистрируй в `MultiGate`, обнови таблицу «Что патчится»
+   в `README.md` и список известных гейтов в разделе 3 этого файла, прогони
+   `test-agy` по **всем 6 билдам** с `AGY_TEST_CACHE`.
 
 ## 5. Ловушки (проверено на практике)
 

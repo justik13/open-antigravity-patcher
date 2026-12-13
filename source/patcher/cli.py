@@ -328,13 +328,15 @@ def show_about():
     print()
     print(f"  {color('Open AG Patcher', COLOR_BOLD, COLOR_CYAN)} v{VERSION}")
     print("  Open-source region lock bypass tool for Antigravity products:")
-    print("  Antigravity IDE, Antigravity 2.0 (language_server), and Antigravity CLI (agy).")
+    print("  Antigravity IDE, Antigravity 2.0 (language_server), Antigravity CLI (agy),")
+    print("  and the VS Code extension (extension.js).")
     print("  Allows using Antigravity without VPN or changing Google account region.")
     print()
     hint("Features:")
     print(f"   • {color('Antigravity IDE patch', COLOR_GREEN)} — main.js isGoogleInternal bypass")
     print(f"   • {color('Antigravity 2.0 patch', COLOR_GREEN)} — language_server binary patch")
     print(f"   • {color('Antigravity CLI patch', COLOR_GREEN)} — agy eligibility check bypass")
+    print(f"   • {color('VS Code extension patch', COLOR_GREEN)} — extension.js + agy eligibility bypass")
     print(f"   • {color('Backup & Restore', COLOR_GREEN)}     — safe, fully reversible modifications")
     print()
     hint("Source & License:")
@@ -342,7 +344,8 @@ def show_about():
     print(f"   • GitHub:  {repo}")
     print(f"   • License: GPL-3.0")
     print()
-    print("  Based on the original Open AG Patcher (GPL-3.0).")
+    print("  Based on the original Open AG Patcher by AvenCores (GPL-3.0).")
+    print("  Includes code based on QNIX-Dev/eligibility-antigravity-patcher (MIT).")
 
 
 

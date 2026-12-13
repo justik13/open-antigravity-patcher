@@ -1,8 +1,8 @@
-Open AG Patcher 1.4.03 — Linux x64 (glibc), Antigravity CLI 1.5.21
+Open AG Patcher 1.4.04 — Linux x64 (glibc), Antigravity CLI 1.5.21
 
 Это пакет исходников со скриптом запуска. Нужен Python 3.10+ с модулем venv.
 
-1. Распакуйте Open_AG_Patcher_Linux-1.4.03-x64-source.tar.gz в обычную папку.
+1. Распакуйте Open_AG_Patcher_Linux-1.4.04-x64-source.tar.gz в обычную папку.
 2. Закройте Antigravity CLI (agy).
 3. Откройте терминал в распакованной папке и выполните:
 
